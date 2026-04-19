@@ -1,0 +1,341 @@
+\documentclass[12pt,a4paper]{article}
+
+% ------------------------------------------------
+% Encodage / langue
+% ------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% ------------------------------------------------
+% Mise en page
+% ------------------------------------------------
+\usepackage[a4paper,left=1.7cm,right=1.7cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% ------------------------------------------------
+% Couleurs
+% ------------------------------------------------
+\usepackage{xcolor}
+\definecolor{TitleBlue}{RGB}{78,102,84}
+\definecolor{SoftBlue}{RGB}{248,236,242}
+\definecolor{LineBlue}{RGB}{186,140,160}
+\definecolor{PartGray}{RGB}{244,236,240}
+\definecolor{SoftGreen}{RGB}{235,245,239}
+\definecolor{LineGreen}{RGB}{120,156,132}
+\definecolor{SoftRed}{RGB}{252,236,241}
+\definecolor{LineRed}{RGB}{190,128,150}
+\definecolor{SoftOrange}{RGB}{240,247,242}
+\definecolor{LineOrange}{RGB}{145,172,154}
+\definecolor{HeaderGray}{RGB}{233,220,227}
+\definecolor{LightGray}{RGB}{250,247,248}
+\definecolor{BorderGray}{RGB}{199,185,191}
+\definecolor{ConclusionBlue}{RGB}{236,246,240}
+
+% ------------------------------------------------
+% Tableaux / blocs
+% ------------------------------------------------
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage[most]{tcolorbox}
+\tcbset{
+  enhanced,
+  boxrule=0.8pt,
+  arc=2.5mm,
+  left=2mm,right=2mm,top=1.6mm,bottom=1.6mm
+}
+
+% ------------------------------------------------
+% Titres
+% ------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{TitleBlue}}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsection}
+  {\large\bfseries\color{TitleBlue}}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{TitleBlue}}
+  {}
+  {0pt}
+  {}
+
+\titlespacing*{\section}{0pt}{0.8em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.2em}
+\titlespacing*{\subsubsection}{0pt}{0.4em}{0.15em}
+
+% ------------------------------------------------
+% Listes
+% ------------------------------------------------
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=7mm,itemsep=0.2em,topsep=0.2em}
+
+% ------------------------------------------------
+% Commandes perso
+% ------------------------------------------------
+\newcommand{\partblock}[1]{
+\begin{tcolorbox}[
+colback=PartGray,
+colframe=BorderGray,
+boxrule=0.9pt,
+arc=2mm]
+\centering\large\bfseries\color{TitleBlue} #1
+\end{tcolorbox}
+}
+
+\begin{document}
+
+% ------------------------------------------------
+% Titre
+% ------------------------------------------------
+\begin{center}
+    {\LARGE\bfseries\color{TitleBlue} LIVRABLE 1}
+
+    \vspace{0.15cm}
+    {\large\bfseries NOTE D'ARBITRAGE STRATÉGIQUE}
+
+    \vspace{0.15cm}
+ {\small Karine Moussaoui \;|\; Lamia Boughendouz \;|\; Avril 2026}
+
+    \vspace{0.15cm}
+    {\normalsize Projet SNCF Smart-Rail}
+
+    \vspace{0.25cm}
+    {\small SIIV \;|\; LPM \;|\; ANSSI \;|\; Diffusion restreinte}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{tcolorbox}[
+colback=LightGray,
+colframe=BorderGray]
+Le projet \textbf{Smart-Rail} repose sur un déploiement massif de capteurs IoT et de traitements distribués pour améliorer la supervision de l'infrastructure ferroviaire. Dans la mesure où ce système relève d'un \textbf{SIIV}, la décision du COMEX doit concilier \textbf{sûreté opérationnelle}, \textbf{conformité réglementaire}, \textbf{maîtrise du risque cyber} et \textbf{rapidité de mise en oeuvre}.  
+
+L'arbitrage central issu de l'analyse est le suivant : la menace prioritaire n'est pas seulement l'indisponibilité visible du service, mais la compromission silencieuse de l'\textbf{intégrité des données}. Cela conduit à privilégier une architecture \textbf{hybride maîtrisée}, avec sanctuarisation du coeur critique et externalisation encadrée des capacités analytiques.
+\end{tcolorbox}
+
+% ------------------------------------------------
+% Partie I
+% ------------------------------------------------
+\partblock{I. Diagnostic de risques : pourquoi le Data Tampering est plus critique que le DDoS}
+
+\begin{tcolorbox}[
+colback=SoftRed,
+colframe=LineRed,
+title=\textbf{Diagnostic stratégique},
+fonttitle=\bfseries]
+Dans un environnement ferroviaire, un \textbf{DDoS} dégrade principalement la \textbf{disponibilité} : retard de transmission, saturation, perte partielle de service. Cette menace est grave, mais elle reste généralement visible et donc plus rapidement détectable.
+
+Le \textbf{Data Tampering}, au contraire, altère directement la \textbf{fiabilité} de la donnée. C'est cette discrétion qui le rend plus dangereux : le système peut sembler fonctionner normalement alors qu'il repose déjà sur une information compromise.
+\end{tcolorbox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{3.4cm}|X|X|}
+\hline
+\rowcolor{HeaderGray}
+Critère & DDoS & Data Tampering \\
+\hline
+Effet principal & Dégradation ou interruption du service & Altération silencieuse de données critiques \\
+\hline
+Détectabilité & Forte : saturation, délai, jitter & Plus faible : effets parfois peu visibles \\
+\hline
+Risque métier & Indisponibilité temporaire & Décision opérationnelle fondée sur une donnée fausse \\
+\hline
+Nature de la menace & Disponibilité & Intégrité / sûreté ferroviaire \\
+\hline
+Récupérabilité & Souvent réversible après remédiation & Peut produire un effet irréversible \\
+\hline
+\end{tabularx}
+\end{center}
+
+\begin{tcolorbox}[
+colback=SoftOrange,
+colframe=LineOrange,
+title=\textbf{Pourquoi cette menace est prioritaire pour la SNCF},
+fonttitle=\bfseries]
+Dans un SIIV ferroviaire, une indisponibilité est toujours critique, mais elle déclenche en général une réaction rapide. En revanche, une donnée de signalisation, de localisation ou de freinage altérée peut ne pas générer d'alerte immédiate tout en influençant une décision automatisée ou humaine.
+
+Autrement dit, un DDoS peut ralentir ou interrompre le service ; un \textit{Data Tampering} peut faire fonctionner le système sur une base erronée. C'est pour cette raison que l'intégrité doit être considérée comme la priorité stratégique.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=ConclusionBlue,
+colframe=LineGreen,
+title=\textbf{Conclusion du diagnostic},
+fonttitle=\bfseries]
+Le risque cyber principal pour Smart-Rail n'est pas seulement l'attaque visible, mais l'attaque \textbf{crédible et discrète}. Pour le COMEX, cela signifie que la protection de l'intégrité doit être traitée au même niveau que la sûreté d'exploitation.
+\end{tcolorbox}
+
+% ------------------------------------------------
+% Partie II
+% ------------------------------------------------
+\partblock{II. Choix architecturaux : arbitrage entre souveraineté totale et approche hybride}
+
+\begin{tcolorbox}[
+colback=LightGray,
+colframe=BorderGray]
+Deux options ont été étudiées :
+\begin{itemize}
+    \item \textbf{Option A --- Souveraineté totale :} environnement fermé, très forte maîtrise, externalisation minimale.
+    \item \textbf{Option B --- Approche hybride :} conservation du coeur critique dans un périmètre isolé, avec recours encadré à des capacités qualifiées pour les traitements analytiques avancés.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{3.6cm}|X|X|}
+\hline
+\rowcolor{HeaderGray}
+Critère & Option A --- Souveraineté totale & Option B --- Architecture hybride \\
+\hline
+Maîtrise technique & Maximale & Très forte sur le coeur critique \\
+\hline
+Coût / effort & Très élevé & Plus soutenable \\
+\hline
+Délai de déploiement & Long & Plus rapide \\
+\hline
+Capacité d'analyse & Plus rigide & Plus adaptée à l'IA et à la détection \\
+\hline
+Souplesse d'évolution & Limitée & Meilleure \\
+\hline
+Risque résiduel & Plus faible sur l'externalisation & Concentré sur les interfaces \\
+\hline
+\end{tabularx}
+\end{center}
+
+\begin{tcolorbox}[
+colback=SoftGreen,
+colframe=LineGreen,
+title=\textbf{Option recommandée : B --- Architecture hybride},
+fonttitle=\bfseries]
+L'option B est celle qui répond le mieux au besoin réel de la SNCF. Elle permet de \textbf{sanctuariser les fonctions critiques} --- signalisation, commandement, logique de sûreté --- tout en mobilisant des capacités analytiques plus puissantes pour la détection d'anomalies, la supervision et l'aide à la décision.
+
+Cette option n'est pas le choix du compromis faible ; c'est le choix du \textbf{meilleur équilibre} entre sécurité, conformité, délai de mise en oeuvre et efficacité opérationnelle.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=SoftBlue,
+colframe=LineBlue,
+title=\textbf{Justification de l'arbitrage},
+fonttitle=\bfseries]
+Une souveraineté totale apporte un niveau de maîtrise très élevé, mais au prix d'un coût important, d'un déploiement plus lent et d'une moindre agilité. À l'inverse, l'option hybride permet de déployer plus vite des capacités de détection avancées, ce qui répond directement au risque principal identifié : la compromission discrète de l'intégrité.
+
+Le choix recommandé est donc l'option B, à condition que les interfaces entre le coeur critique et les briques analytiques soient strictement cloisonnées et auditées.
+\end{tcolorbox}
+
+% ------------------------------------------------
+% Partie III
+% ------------------------------------------------
+\partblock{III. Risque résiduel et ROI sécuritaire}
+
+\subsubsection*{1. Risque résiduel}
+
+\begin{tcolorbox}[
+colback=SoftRed,
+colframe=LineRed]
+Le principal risque résiduel de l'architecture hybride porte sur les \textbf{points d'interconnexion} : flux de données, administration, supervision, mises à jour et journalisation. Ce n'est donc pas le coeur SIIV qui devient fragile, mais sa périphérie de communication.
+
+Ce risque peut toutefois être ramené à un niveau acceptable par un ensemble de mesures : cloisonnement fort, contrôle des flux, chiffrement, journalisation renforcée, revue régulière des accès et audit périodique.
+\end{tcolorbox}
+
+\subsubsection*{2. ROI sécuritaire}
+
+\begin{tcolorbox}[
+colback=SoftGreen,
+colframe=LineGreen]
+Le \textbf{ROI sécuritaire} ne doit pas être lu ici comme un gain financier immédiat, mais comme un \textbf{retour sur réduction d'exposition au risque}. L'investissement est justifié s'il permet :
+\begin{itemize}
+    \item de mieux détecter les altérations de données ;
+    \item de réduire la probabilité d'un incident majeur ;
+    \item d'améliorer le délai de réaction ;
+    \item d'éviter le surcoût et l'inertie d'une souveraineté totale.
+\end{itemize}
+
+Dans cette logique, l'option hybride présente un ROI favorable : elle réduit l'exposition au risque tout en permettant une montée en maturité plus rapide du dispositif Smart-Rail.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=ConclusionBlue,
+colframe=LineGreen,
+title=\textbf{Position COMEX},
+fonttitle=\bfseries]
+Le risque résiduel de l'option B est réel, mais \textbf{maîtrisable}. Son retour sur investissement sécuritaire est favorable car il combine réduction du risque, capacité de détection renforcée et délai de déploiement soutenable.
+\end{tcolorbox}
+
+% ------------------------------------------------
+% Partie IV
+% ------------------------------------------------
+\partblock{IV. Feuille de route : les 3 actions prioritaires à 90 jours}
+
+\begin{tcolorbox}[
+colback=SoftBlue,
+colframe=LineBlue,
+title=\textbf{Action 1 --- J+0 à J+30 : détection d'anomalies sur les capteurs critiques},
+fonttitle=\bfseries]
+La première priorité est de déployer un dispositif de détection d'anomalies centré sur les flux les plus sensibles : aiguillages, signalisation, freinage et capteurs critiques. L'objectif est de détecter rapidement les écarts susceptibles de révéler une altération de données.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=SoftGreen,
+colframe=LineGreen,
+title=\textbf{Action 2 --- J+30 à J+60 : sécuriser l'architecture cible et la conformité},
+fonttitle=\bfseries]
+La deuxième priorité consiste à formaliser l'architecture hybride, documenter les flux, sécuriser les interfaces et engager la trajectoire de conformité et d'homologation. Cette étape est indispensable pour transformer l'arbitrage stratégique en dispositif gouverné.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=SoftOrange,
+colframe=LineOrange,
+title=\textbf{Action 3 --- J+60 à J+90 : produire un tableau de bord de sûreté COMEX},
+fonttitle=\bfseries]
+La troisième priorité est de mettre en place un tableau de bord de pilotage clair et non technique. Il devra suivre quelques indicateurs clés : niveau de menace, incidents d'intégrité, capteurs critiques sous surveillance, conformité et remédiations en cours.
+\end{tcolorbox}
+
+% ------------------------------------------------
+% Partie V
+% ------------------------------------------------
+\partblock{V. Gestion de crise : résoudre le ``dilemme du sifflet''}
+
+\begin{tcolorbox}[
+colback=LightGray,
+colframe=BorderGray]
+La crise sociale soulevée dans le cas pratique ne doit pas être traitée comme une simple polémique annexe. Elle touche à la fois à la confiance des agents, à la légitimité du projet et à la capacité de déploiement de Smart-Rail.
+
+La bonne approche consiste à \textbf{rétablir la confiance sans exposer les éléments sensibles du SIIV}. Il faut donc apporter une preuve de conformité et de bonne gouvernance sans ouvrir l'intégralité de l'architecture classifiée.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=SoftBlue,
+colframe=LineBlue,
+title=\textbf{Axe 1 --- Objectiver l'anonymisation avec KNIME},
+fonttitle=\bfseries]
+KNIME peut être utilisé pour démontrer concrètement quelles données sont exploitées, à quelle granularité et dans quelle finalité. L'intérêt est de montrer que les traitements ne servent pas à surveiller individuellement les agents, mais à améliorer la sécurité et la maintenance de l'infrastructure.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=SoftGreen,
+colframe=LineGreen,
+title=\textbf{Axe 2 --- Garantir la transparence de gouvernance avec ERAMBA},
+fonttitle=\bfseries]
+ERAMBA permet de formaliser les traitements, les responsabilités, les contrôles et les preuves de conformité. Cette visibilité sur la gouvernance est essentielle pour montrer qu'il existe un cadre clair, traçable et contrôlé autour du projet.
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+colback=ConclusionBlue,
+colframe=LineGreen,
+title=\textbf{Recommandation finale},
+fonttitle=\bfseries]
+La stratégie de résolution de crise doit reposer sur une idée simple : \textbf{prouver le bon usage sans révéler l'architecture sensible}. C'est cette dissociation entre preuve de conformité et accès au secret qui permet de protéger simultanément la sécurité nationale, la conformité et la confiance sociale.
+\end{tcolorbox}
+
+\end{document}

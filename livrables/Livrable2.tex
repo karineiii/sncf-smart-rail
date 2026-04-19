@@ -1,0 +1,290 @@
+\documentclass[12pt]{article}
+
+% ------------------------------------------------
+% Encodage / langue
+% ------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% ------------------------------------------------
+% Mise en page : format rectangle horizontal
+% ------------------------------------------------
+\usepackage[
+  paperwidth=30cm,
+  paperheight=21cm,
+  left=1.2cm,
+  right=1.2cm,
+  top=1.2cm,
+  bottom=1.2cm
+]{geometry}
+
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+
+% ------------------------------------------------
+% Couleurs
+% ------------------------------------------------
+\usepackage{xcolor}
+\definecolor{TitleBlue}{RGB}{78,102,84}
+\definecolor{SoftBlue}{RGB}{248,236,242}
+\definecolor{LineBlue}{RGB}{186,140,160}
+\definecolor{PartGray}{RGB}{244,236,240}
+\definecolor{SoftGreen}{RGB}{235,245,239}
+\definecolor{LineGreen}{RGB}{120,156,132}
+\definecolor{SoftRed}{RGB}{252,236,241}
+\definecolor{LineRed}{RGB}{190,128,150}
+\definecolor{SoftOrange}{RGB}{240,247,242}
+\definecolor{LineOrange}{RGB}{145,172,154}
+\definecolor{HeaderGray}{RGB}{233,220,227}
+\definecolor{LightGray}{RGB}{250,247,248}
+\definecolor{BorderGray}{RGB}{199,185,191}
+\definecolor{ConclusionBlue}{RGB}{236,246,240}
+
+% ------------------------------------------------
+% Tableaux / blocs
+% ------------------------------------------------
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+
+\tcbset{
+  enhanced,
+  boxrule=0.8pt,
+  arc=2.5mm,
+  left=2mm,right=2mm,top=1.6mm,bottom=1.6mm
+}
+
+% ------------------------------------------------
+% Titres
+% ------------------------------------------------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{TitleBlue}}
+  {}
+  {0pt}
+  {}
+\titleformat{\subsection}
+  {\large\bfseries\color{TitleBlue}}
+  {}
+  {0pt}
+  {}
+
+\titlespacing*{\section}{0pt}{0.6em}{0.3em}
+\titlespacing*{\subsection}{0pt}{0.4em}{0.2em}
+
+% ------------------------------------------------
+% Listes
+% ------------------------------------------------
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=5mm,itemsep=0.1em,topsep=0.1em}
+
+% ------------------------------------------------
+% Colonnes
+% ------------------------------------------------
+\newcolumntype{C}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ------------------------------------------------
+% Commandes perso
+% ------------------------------------------------
+\newcommand{\partblock}[1]{
+\begin{tcolorbox}[
+colback=PartGray,
+colframe=BorderGray,
+boxrule=0.9pt,
+arc=2mm]
+\centering\large\bfseries\color{TitleBlue} #1
+\end{tcolorbox}
+}
+
+\begin{document}
+
+% ------------------------------------------------
+% Titre
+% ------------------------------------------------
+\begin{center}
+    {\LARGE\bfseries\color{TitleBlue} LIVRABLE 2}
+
+    \vspace{0.1cm}
+    {\large\bfseries GRILLE D'AUDIT EXPRESS}
+
+    \vspace{0.1cm}
+    {\normalsize Projet SNCF Smart-Rail}
+
+    \vspace{0.15cm}
+    {\small Karine Moussaoui \;|\; Lamia Boughendouz \;|\; Avril 2026}
+
+    \vspace{0.08cm}
+    {\small SIIV \;|\; LPM \;|\; ANSSI \;|\; CONFIDENTIEL}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{tcolorbox}[
+colback=LightGray,
+colframe=BorderGray]
+Cette grille d'audit express recense les \textbf{5 points de contrôle critiques} du projet \textbf{Smart-Rail SNCF}. Elle fournit une vision structurée des contrôles à mettre en oeuvre sur les flux IoT, l'intégrité des données, la conformité réglementaire et la supervision de sûreté.
+
+Les outils mobilisés sont :
+\begin{itemize}
+    \item \textbf{KNIME} pour la détection d'anomalies et les contrôles d'intégrité ;
+    \item \textbf{ERAMBA} pour la gouvernance, les risques et la conformité ;
+    \item \textbf{GRAFANA} pour la visualisation temps réel et les tableaux de bord.
+\end{itemize}
+\end{tcolorbox}
+
+\partblock{I. 5 points de contrôle critiques}
+
+\renewcommand{\arraystretch}{1.18}
+\scriptsize
+
+\begin{longtable}{|C{0.9cm}|P{3.6cm}|C{1.9cm}|P{5.0cm}|P{4.6cm}|P{4.4cm}|C{2.2cm}|C{2.1cm}|}
+\hline
+\rowcolor{HeaderGray}
+\textbf{\#} & \textbf{Point de contrôle} & \textbf{Outil} & \textbf{Méthodologie} & \textbf{Critère de conformité} & \textbf{Actions concrètes} & \textbf{Fréquence} & \textbf{Statut cible} \\
+\hline
+\endfirsthead
+
+\hline
+\rowcolor{HeaderGray}
+\textbf{\#} & \textbf{Point de contrôle} & \textbf{Outil} & \textbf{Méthodologie} & \textbf{Critère de conformité} & \textbf{Actions concrètes} & \textbf{Fréquence} & \textbf{Statut cible} \\
+\hline
+\endhead
+
+PC-01 &
+\textbf{Détection d'anomalies sur flux IoT}\newline
+Variables : \textit{Threat\_Label, Anomaly\_Score, Threat\_Probability} &
+\textbf{KNIME}\newline
+Science des données &
+Pipeline KNIME de détection d'anomalies combinant \textit{K-Means} et \textit{Isolation Forest} sur \textit{Anomaly\_Score}, \textit{Threat\_Probability} et \textit{End\_to\_End\_Delay\_ms}. Alerte automatique lorsque \textit{Anomaly\_Score} dépasse 0{,}70 sur un nœud critique. &
+Taux de détection $\geq 95\%$ sur scénarios simulés ; faux positifs $< 5\%$ ; latence de détection $< 30$ secondes sur périmètre critique. &
+\begin{itemize}
+\item Déployer le pipeline KNIME
+\item Configurer les seuils d'alerte
+\item Intégrer les alertes au SIEM ferroviaire
+\item Produire un rapport hebdomadaire automatisé
+\end{itemize} &
+Temps réel + rapport hebdo &
+\textbf{À DÉPLOYER} \\
+\hline
+
+PC-02 &
+\textbf{Intégrité des données de signalisation}\newline
+\textit{Data Tampering} spécifique --- \textbf{PRIORITÉ ABSOLUE} &
+\textbf{KNIME}\newline
+Science des données &
+Workflow KNIME de contrôle d'intégrité différentielle : comparaison des valeurs capteurs avec une baseline physique de référence. Détection des écarts supérieurs à $2\sigma$ sur les flux de positionnement, freinage et signalisation. Corrélation avec règles métiers et traçabilité complète. &
+Zéro tolérance sur l'altération des données de freinage. Alerte qualifiée en moins de 5 secondes sur flux critiques. Chaîne de preuve et traçabilité complète des événements. &
+\begin{itemize}
+\item Définir la baseline physique des capteurs
+\item Détecter les écarts statistiques anormaux
+\item Mettre en place le hachage cryptographique des flux
+\item Escalader automatiquement les incidents au RSSI
+\end{itemize} &
+Continu (temps réel) &
+\textbf{CRITIQUE} \\
+\hline
+
+PC-03 &
+\textbf{Conformité réglementaire ANSSI / LPM}\newline
+Arrêtés sectoriels, NIS2, RGPD &
+\textbf{ERAMBA}\newline
+GRC --- Gouvernance, Risques, Conformité &
+Cartographie dans ERAMBA des exigences applicables : LPM, arrêtés ANSSI sectoriels transport ferroviaire, NIS2 et RGPD. Suivi des échéances, propriétaires de contrôle, preuves d'audit et plans de remédiation. &
+Score de conformité $\geq 90\%$ sur les exigences obligatoires. Zéro non-conformité critique non remédiée au-delà de 30 jours. Preuves d'audit disponibles et centralisées. &
+\begin{itemize}
+\item Cartographier les exigences LPM / NIS2 / RGPD
+\item Suivre les plans de remédiation
+\item Générer les preuves d'audit
+\item Produire un tableau de bord conformité
+\end{itemize} &
+Trimestriel + ad hoc &
+\textbf{EN COURS} \\
+\hline
+
+PC-04 &
+\textbf{Surveillance énergétique des capteurs}\newline
+Variables : \textit{Residual\_Energy, Sustainability\_Score} &
+\textbf{GRAFANA}\newline
+Dashboarding / Visualisation &
+Dashboard Grafana temps réel avec heatmap géographique des \textit{Residual\_Energy} (vert $> 60\%$, orange $30$--$60\%$, rouge $< 30\%$) et suivi du \textit{Sustainability\_Score}. Alerting vers les équipes de maintenance préventive. &
+Aucun capteur critique sous $30\%$ d'énergie résiduelle sans intervention sous 24h. \textit{Sustainability\_Score} moyen $> 0{,}60$ sur le réseau. Traçabilité des alertes suivie. &
+\begin{itemize}
+\item Construire la heatmap capteurs par zone
+\item Définir des seuils d'alerte automatiques
+\item Générer les tickets de maintenance
+\item Produire un rapport mensuel COMEX
+\end{itemize} &
+Continu + rapport mensuel &
+\textbf{À DÉPLOYER} \\
+\hline
+
+PC-05 &
+\textbf{Tableau de bord de sûreté --- Dirigeants}\newline
+Vue COMEX consolidée non technique &
+\textbf{GRAFANA}\newline
+Dashboarding / Visualisation &
+Dashboard Grafana exécutif centré sur 4 KPI : taux de menace global, distribution des attaques par zone, score de résilience opérationnelle et état de conformité ANSSI. Drill-down réservé aux équipes techniques. &
+Disponibilité $\geq 99{,}5\%$. Données rafraîchies toutes les 5 minutes. Rapport PDF mensuel automatisé. Accès sécurisé et lisibilité décisionnelle garantie. &
+\begin{itemize}
+\item Définir les 4 KPI exécutifs
+\item Connecter les données KNIME / ERAMBA
+\item Automatiser l'export PDF mensuel
+\item Sécuriser l'accès COMEX
+\end{itemize} &
+Mensuel COMEX + temps réel RSSI &
+\textbf{PLANIFIÉ} \\
+\hline
+
+\end{longtable}
+
+\normalsize
+
+\partblock{II. Légende et matrice de priorisation}
+
+\renewcommand{\arraystretch}{1.18}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{|P{2.8cm}|X|X|X|}
+\hline
+\rowcolor{HeaderGray}
+\textbf{Outil} & \textbf{Périmètre d'application} & \textbf{Points de contrôle couverts} & \textbf{Priorité} \\
+\hline
+\textbf{KNIME} &
+Science des données : détection d'anomalies, intégrité des données, modèles analytiques sur flux IoT temps réel &
+PC-01 (Détection d'anomalies) + PC-02 (Intégrité des données) &
+\textbf{HAUTE} --- Déploiement J+0 à J+30 \\
+\hline
+\textbf{ERAMBA} &
+GRC : cartographie réglementaire, suivi de conformité LPM / ANSSI / NIS2, registre des traitements RGPD &
+PC-03 (Conformité ANSSI / LPM) &
+\textbf{NORMALE} --- En cours d'implémentation \\
+\hline
+\textbf{GRAFANA} &
+Dashboarding : visualisation temps réel, alerting opérationnel, tableaux de bord exécutifs et techniques &
+PC-04 (Énergie capteurs) + PC-05 (Dashboard COMEX) &
+\textbf{NORMALE} --- Déploiement J+60 à J+90 \\
+\hline
+\end{tabularx}
+\normalsize
+\end{center}
+
+\begin{tcolorbox}[
+colback=ConclusionBlue,
+colframe=LineGreen,
+title=\textbf{Note de synthèse},
+fonttitle=\bfseries]
+La grille d'audit express constitue un \textbf{document vivant}, révisé trimestriellement par le RSSI en coordination avec les équipes de gouvernance et de conformité. Les points de contrôle \textbf{PC-01} et \textbf{PC-02} sont classés priorité absolue, car ils répondent directement au risque principal du projet Smart-Rail : la compromission discrète de l'intégrité des données.
+
+La mise en oeuvre de cette grille constitue un socle opérationnel de pilotage, de conformité et de préparation à l'homologation du dispositif.
+\end{tcolorbox}
+
+\end{document}
