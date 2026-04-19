@@ -10,4 +10,4 @@ Projet académique autour d’un cas d’usage cybersécurité appliqué au prog
 
 ## Auteurs
 - Karine Moussaoui
-- Lamia Boughendouz
+- Lamia Bouguendouz
